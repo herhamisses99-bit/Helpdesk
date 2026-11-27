@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Abrir chamado | SOS Chamados</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo" id="topo"></header>
+    <main class="pagina estreita">
+        <h1>Abrir novo chamado</h1>
+        <p class="subtitulo">Conte o que aconteceu e onde. A equipe de TI acompanha cada chamado até a solução.</p>
+        <div class="cartao">
+            <form id="form-chamado" novalidate>
+                <div class="campo">
+                    <label for="setor">Local ou setor</label>
+                    <input type="text" id="setor" list="setores" maxlength="80" placeholder="Ex.: Sala 12, Laboratório 2, Secretaria" required>
+                    <datalist id="setores"></datalist>
+                    <p class="erro" id="erro-setor"></p>
+                </div>
+                <div class="campo-duplo">
+                    <div class="campo"><label for="categoria">Categoria</label><select id="categoria" required></select><p class="erro" id="erro-categoria"></p></div>
+                    <div class="campo"><label for="prioridade">Urgência</label><select id="prioridade" required aria-describedby="dica-prazo"></select><p class="dica" id="dica-prazo"></p><p class="erro" id="erro-prioridade"></p></div>
+                </div>
+                <div class="campo">
+                    <label for="descricao">Descrição do problema</label>
+                    <textarea id="descricao" rows="5" maxlength="500" placeholder="O que está acontecendo? Desde quando?" required></textarea>
+                    <p class="dica" id="contador">0/500</p>
+                    <p class="erro" id="erro-descricao"></p>
+                </div>
+                <button type="submit" class="botao botao-amarelo botao-largo">Registrar chamado</button>
+                <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+            </form>
+            <div id="bot" class="bot" aria-live="polite" hidden></div>
+        </div>
+    </main>
+    <footer class="rodape" id="rodape"></footer>
+    <script src="base.js"></script>
+    <script src="abrir.js"></script>
+</body>
+</html>

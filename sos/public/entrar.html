@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Entrar | SOS Chamados</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo" id="topo"></header>
+    <main class="pagina">
+        <div class="duas-colunas">
+            <div class="cartao">
+                <h1>Entrar</h1>
+                <p class="subtitulo">Acesse para abrir e acompanhar seus chamados.</p>
+                <form id="form-entrar" novalidate>
+                    <div class="campo"><label for="e-email">E-mail</label><input type="email" id="e-email" name="email" autocomplete="username" required></div>
+                    <div class="campo"><label for="e-senha">Senha</label><input type="password" id="e-senha" name="senha" autocomplete="current-password" required></div>
+                    <button type="submit" class="botao botao-amarelo botao-largo">Entrar</button>
+                    <p class="mensagem" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="cartao">
+                <h1>Criar conta</h1>
+                <p class="subtitulo">Primeira vez aqui? Crie sua conta de aluno, professor ou funcionário.</p>
+                <form id="form-criar" novalidate>
+                    <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" name="nome" autocomplete="name" required></div>
+                    <div class="campo"><label for="c-email">E-mail</label><input type="email" id="c-email" name="email" autocomplete="email" required></div>
+                    <div class="campo"><label for="c-senha">Senha (mínimo de 8 caracteres)</label><input type="password" id="c-senha" name="senha" autocomplete="new-password" minlength="8" required></div>
+                    <button type="submit" class="botao botao-amarelo botao-largo">Criar conta</button>
+                    <p class="mensagem" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="rodape" id="rodape"></footer>
+    <script src="base.js"></script>
+    <script src="entrar.js"></script>
+</body>
+</html>
