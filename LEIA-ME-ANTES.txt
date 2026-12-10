@@ -1,0 +1,15 @@
+ENTREGA — LEIA ANTES DE PUBLICAR
+
+1. Abra esta pasta no VS Code e rode index.html com Live Server.
+2. Teste os fluxos e preencha docs/relatorio-de-testes.md com resultados reais.
+3. Registre cada aula e a retrospectiva em docs/diario-bordo.md.
+4. Substitua os nomes fictícios do README pelos integrantes e adicione o link real do GitHub Pages.
+5. Cada integrante deve realizar commits próprios no GitHub.
+6. Para Gestão Escolar, selecione esse perfil e use o código de demonstração GESTAO2026.
+
+IMPORTANTE
+- Os dados são guardados no navegador atual; não sincronizam entre computadores.
+- O login é apenas demonstrativo, não autentica usuários de verdade.
+- O código de acesso da Gestão Escolar está no JavaScript do cliente; não é segurança de produção.
+- O modo PWA/offline deve ser validado em localhost ou HTTPS, após o primeiro acesso.
+- O relatório de testes, diário e nomes do grupo precisam ser preenchidos com informações verdadeiras.

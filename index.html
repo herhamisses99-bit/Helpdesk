@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Desk Escolar</title>
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <noscript>Este sistema precisa de JavaScript ativado para funcionar.</noscript>
+
+    <section id="tela-login" class="login-screen">
+        <div class="login-card">
+            <div class="brand-box">
+                <img src="favicon.svg" alt="Logotipo da Escola" class="brand-logo">
+                <h1>Help Desk Escolar</h1>
+                <p>Acesse com seu perfil institucional.</p>
+            </div>
+
+            <span class="perfil-group-label" id="rotulo-perfil">Perfil de acesso</span>
+            <div class="perfil-selector" role="group" aria-labelledby="rotulo-perfil">
+                <button type="button" class="perfil-btn ativo" data-perfil="Professor" id="btn-perfil-professor">Professor</button>
+                <button type="button" class="perfil-btn" data-perfil="Gestão Escolar" id="btn-perfil-gestao">Gestão Escolar</button>
+            </div>
+
+            <form id="form-login" novalidate>
+                <div class="campo">
+                    <label for="login-nome">Nome completo</label>
+                    <input type="text" id="login-nome" name="nome" placeholder="Ex.: Rhamisses" required>
+                </div>
+
+                <div class="campo">
+                    <label for="login-email">E-mail institucional</label>
+                    <input type="email" id="login-email" name="email" placeholder="nome@escola.edu.br" required>
+                </div>
+
+                <div class="campo">
+                    <div class="campo-label-row">
+                        <label for="login-senha">Senha</label>
+                        <button type="button" class="link-btn" id="btn-esqueceu-senha">Esqueceu a senha?</button>
+                    </div>
+                    <div class="senha-wrap">
+                        <input type="password" id="login-senha" name="senha" placeholder="Mínimo 6 caracteres" required>
+                        <button type="button" class="toggle-senha-btn" id="btn-toggle-senha">Mostrar</button>
+                    </div>
+                </div>
+
+                <div class="campo" id="campo-codigo-gestao" hidden>
+                    <label for="login-codigo-gestao">Código de acesso da Gestão Escolar</label>
+                    <input type="password" id="login-codigo-gestao" name="codigoGestao" placeholder="Digite o código da gestão">
+                    <small class="campo-dica">Apenas membros autorizados da Gestão Escolar possuem este código.</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <p id="login-aviso" class="aviso" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="demo-nota">
+                Ambiente de demonstração: informe um e-mail válido e uma senha com pelo menos 6 caracteres.
+            </p>
+        </div>
+    </section>
+
+    <div id="app-principal" hidden>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="topbar-brand">
+                    <img src="favicon.svg" alt="Logotipo da Escola">
+                    <div>
+                        <strong>Help Desk Escolar</strong>
+                        <small id="topbar-perfil-label">Perfil: Professor</small>
+                    </div>
+                </div>
+
+                <div class="topbar-acoes">
+                    <div class="sessao-dados">
+                        <strong id="topbar-nome"></strong>
+                        <span id="topbar-email"></span>
+                    </div>
+                    <button type="button" id="btn-sair" class="btn btn-secondary btn-sm">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <nav class="abas-nav" aria-label="Navegação do sistema">
+                <button type="button" class="aba-btn ativa" data-aba="abrir" id="tab-abrir">Abrir Chamado</button>
+                <button type="button" class="aba-btn" data-aba="ver" id="tab-ver">Ver Chamados</button>
+            </nav>
+
+            <section id="aba-abrir" class="painel">
+                <div class="painel-topo">
+                    <h1 id="titulo-form-chamado">Abrir Novo Chamado</h1>
+                    <p id="subtitulo-form-chamado">Descreva o problema encontrado na escola. A equipe responsável vai analisar e atualizar o status.</p>
+                </div>
+
+                <form id="form-chamado" novalidate>
+                    <div class="campo">
+                        <label for="chamado-solicitante">Nome do solicitante / local</label>
+                        <input type="text" id="chamado-solicitante" name="solicitante" placeholder="Ex.: Prof. Lucas — Sala 08 ou Laboratório" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="chamado-prioridade">Prioridade</label>
+                        <select id="chamado-prioridade" name="prioridade" required>
+                            <option value="">Selecione...</option>
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média">Média</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="chamado-descricao">Descrição do problema</label>
+                        <textarea id="chamado-descricao" name="descricao" placeholder="Detalhe o que está acontecendo..." required></textarea>
+                    </div>
+
+                    <div class="form-botoes">
+                        <button type="submit" class="btn btn-primary" id="btn-salvar-chamado">Registrar Chamado</button>
+                    </div>
+
+                    <p id="chamado-aviso" class="aviso" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section id="aba-ver" class="painel" hidden>
+                <div class="painel-topo">
+                    <h1>Chamados Registrados</h1>
+                    <p>Acompanhe, filtre e atualize os status dos chamados abertos pela escola.</p>
+                </div>
+
+                <div class="contadores-grid" id="contadores-chamados">
+                    <div class="contador-card">
+                        <span>Total</span>
+                        <strong id="count-total">0</strong>
+                    </div>
+                    <div class="contador-card">
+                        <span>Abertos</span>
+                        <strong id="count-aberto">0</strong>
+                    </div>
+                    <div class="contador-card">
+                        <span>Em andamento</span>
+                        <strong id="count-andamento">0</strong>
+                    </div>
+                    <div class="contador-card">
+                        <span>Resolvidos</span>
+                        <strong id="count-resolvido">0</strong>
+                    </div>
+                </div>
+
+                <div class="ferramentas-lista">
+                    <div class="filtros-status" role="group" aria-label="Filtrar por status">
+                        <button type="button" class="filtro-btn ativo" data-status="Todos">Todos</button>
+                        <button type="button" class="filtro-btn" data-status="Aberto">Abertos</button>
+                        <button type="button" class="filtro-btn" data-status="Em andamento">Em Andamento</button>
+                        <button type="button" class="filtro-btn" data-status="Resolvido">Resolvido</button>
+                    </div>
+
+                    <div class="barra-busca-ordem">
+                        <input type="search" id="campo-busca" placeholder="Buscar por solicitante ou descrição">
+                    </div>
+                </div>
+
+                <div id="lista-chamados" class="chamados-lista"></div>
+                <div id="estado-vazio" class="estado-vazio" hidden>Nenhum chamado encontrado com os critérios atuais.</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -36,7 +36,6 @@ body {
     min-height: 100vh;
 }
 
-/* Tela de acesso institucional */
 .login-screen {
     min-height: 100vh;
     display: flex;
@@ -48,7 +47,7 @@ body {
 
 .login-card {
     width: 100%;
-    max-width: 430px;
+    max-width: 440px;
     background: var(--surface);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-lg);
@@ -138,6 +137,11 @@ body {
     font-size: 0.86rem;
     font-weight: 600;
     color: var(--text);
+}
+
+.campo-dica {
+    font-size: 0.78rem;
+    color: var(--muted);
 }
 
 .campo-label-row {
@@ -258,6 +262,21 @@ textarea {
     background: var(--surface-subtle);
 }
 
+.btn-success-soft {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: #bbf7d0;
+}
+
+.btn-success-soft:hover:not(:disabled) {
+    background: #bbf7d0;
+}
+
+.btn-success-soft:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
 .btn-danger-soft {
     background: var(--danger-bg);
     color: var(--danger);
@@ -295,7 +314,6 @@ textarea {
     color: var(--success);
 }
 
-/* Cabeçalho superior */
 .topbar {
     background: var(--surface);
     border-bottom: 1px solid var(--border-light);
@@ -358,7 +376,6 @@ textarea {
     color: var(--text);
 }
 
-/* Container e abas */
 .container {
     width: 100%;
     max-width: 980px;
@@ -429,7 +446,6 @@ textarea {
     width: auto;
 }
 
-/* Contadores */
 .contadores-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -465,7 +481,6 @@ textarea {
     color: var(--text);
 }
 
-/* Filtros, busca e ordenação */
 .ferramentas-lista {
     display: flex;
     flex-direction: column;
@@ -507,7 +522,7 @@ textarea {
 
 .barra-busca-ordem {
     display: grid;
-    grid-template-columns: 1fr 250px;
+    grid-template-columns: 1fr;
     gap: 0.75rem;
 }
 
@@ -517,7 +532,6 @@ textarea {
     }
 }
 
-/* Cards de chamados */
 .chamados-lista {
     display: grid;
     gap: 0.85rem;
@@ -632,7 +646,6 @@ textarea {
     border-radius: var(--radius-md);
 }
 
-/* Modal de recuperação de senha */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -675,3 +688,21 @@ textarea {
     gap: 0.6rem;
     margin-top: 0.5rem;
 }
+
+
+/* Ajustes finais da listagem e acessibilidade visual. */
+.chamado-meta {
+    display: block;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+.chamado-controles {
+    margin-top: 0.7rem;
+}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgba(29, 78, 216, 0.28);
+    outline-offset: 2px;
+}
+[hidden] { display: none !important; }
