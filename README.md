@@ -1,4 +1,4 @@
-##Help Desk Escolar — versão final##
+Help Desk Escolar — versão final
 Aplicativo web para abertura e acompanhamento de chamados de suporte técnico escolar. O projeto usa HTML, CSS e JavaScript, com persistência no localStorage do navegador.
 
 ##Integrantes##
@@ -8,10 +8,10 @@ Murilo
 
 Lucas
 
-##Publicação##
+Publicação
 GitHub Pages: herhamisses99-bit/Helpdesk
 
-##Funcionalidades do projeto##
+Funcionalidades do projeto
 Abertura de chamados com solicitante, prioridade e descrição.
 
 Listagem dos chamados registrados neste navegador.
