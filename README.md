@@ -8,7 +8,7 @@ Aplicativo web para abertura e acompanhamento de chamados de suporte técnico es
 * **Lucas**
 
 ## Publicação
-* **GitHub Pages:** (https://herhamisses99-bit.github.io/Helpdesk/)
+* **GitHub Pages:** https://herhamisses99-bit.github.io/Helpdesk/
 
 ## Funcionalidades do projeto
 * Abertura de chamados com **solicitante**, **prioridade** e **descrição**.
